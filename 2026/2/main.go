@@ -15,7 +15,7 @@ func part1(program string) int {
 	var distances [26][26]int
 	for i := range states {
 		for j := range states {
-			for k := range 6 {
+			for k := range len(states) {
 				if states[j] != states[(i+1+k)%len(states)] {
 					continue
 				}
