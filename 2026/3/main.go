@@ -42,12 +42,19 @@ type point struct {
 	x, y int
 }
 
+func (this point) isAfter(o point) bool {
+	if this.x != o.x {
+		return this.x > o.x
+	}
+	return this.y > o.y
+}
+
 type square struct {
 	points [4]point
 }
 
 func part2(grid [][]byte) int {
-	squares := map[square]struct{}{}
+	ret := 0
 	for r := range grid {
 		for c := range grid[r] {
 			if grid[r][c] != '#' {
@@ -55,9 +62,10 @@ func part2(grid [][]byte) int {
 			}
 
 			h, v := 0, 0
-			for r1 := range grid {
+			p := point{r, c}
+			for r1 := r; r1 < len(grid); r1++ {
 				for c1 := range grid[r1] {
-					if r1 == r && c1 == c {
+					if r1 == r && c1 <= c {
 						continue
 					}
 
@@ -79,31 +87,20 @@ func part2(grid [][]byte) int {
 						if grid[rr][cc] != '#' {
 							continue
 						}
+						if p.isAfter(point{rr, cc}) {
+							continue
+						}
 						seen[point{rr, cc}] = struct{}{}
 					}
 					if len(seen) != 4 {
 						continue
 					}
-					var points [4]point
-					i := 0
-					for k := range seen {
-						points[i] = k
-						i++
-					}
-					arr := points[:]
-					sort.Slice(arr, func(i, j int) bool {
-						a, b := arr[i], arr[j]
-						if a.x !=  b.x {
-							return a.x < b.x
-						}
-						return a.y < b.y
-					})
-					squares[square{points}] = struct{}{}
+					ret++
 				}
 			}
 		}
 	}
-	return len(squares)
+	return ret
 }
 
 func main() {
