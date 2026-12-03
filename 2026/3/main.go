@@ -32,7 +32,6 @@ func partInternal(grid [][]byte, f func(h, v int) bool) int {
 				continue
 			}
 
-			h, v := 0, 0
 			p := point{r, c}
 			for r1 := r; r1 < len(grid); r1++ {
 				for c1 := range grid[r1] {
@@ -43,7 +42,7 @@ func partInternal(grid [][]byte, f func(h, v int) bool) int {
 					if grid[r1][c1] != '#' {
 						continue
 					}
-					h, v = c1-c, r1-r
+					h, v := c1-c, r1-r
 					if !f(h, v) {
 						continue
 					}
