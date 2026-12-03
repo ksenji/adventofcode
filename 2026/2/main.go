@@ -12,16 +12,18 @@ var input string
 
 func part1(program string) int {
 	states := "roygbv"
+	m := make(map[byte]int, len(states))
+	for i := range states {
+		m[states[i]] = i
+	}
 	var distances [26][26]int
 	for i := range states {
 		for j := range states {
-			for k := range len(states) {
-				if states[j] != states[(i+1+k)%len(states)] {
-					continue
-				}
-				distances[states[i]-'a'][states[j]-'a'] = k + 1
-				break
+			if i == j {
+				distances[states[i]-'a'][states[j]-'a'] = len(states)
+				continue
 			}
+			distances[states[i]-'a'][states[j]-'a'] = (m[states[j]] - m[states[i]] + len(states)) % len(states)
 		}
 	}
 
