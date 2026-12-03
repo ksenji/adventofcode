@@ -3,40 +3,11 @@ package main
 import (
 	_ "embed"
 	"fmt"
-	"sort"
 	"strings"
 )
 
 //go:embed input.txt
 var input string
-
-func part1(grid [][]byte) int {
-	var ret int
-	for r := range grid {
-		for c := range grid[r] {
-			if grid[r][c] != '#' {
-				continue
-			}
-			for k := c + 1; k < len(grid[r]); k++ {
-				if grid[r][k] != '#' {
-					continue
-				}
-				s := k - c
-				if len(grid) <= r+s {
-					continue
-				}
-				if grid[r+s][c] != '#' {
-					continue
-				}
-				if grid[r+s][k] != '#' {
-					continue
-				}
-				ret++
-			}
-		}
-	}
-	return ret
-}
 
 type point struct {
 	x, y int
@@ -53,7 +24,7 @@ type square struct {
 	points [4]point
 }
 
-func part2(grid [][]byte) int {
+func partInternal(grid [][]byte, f func(h, v int) bool) int {
 	ret := 0
 	for r := range grid {
 		for c := range grid[r] {
@@ -73,6 +44,9 @@ func part2(grid [][]byte) int {
 						continue
 					}
 					h, v = c1-c, r1-r
+					if !f(h, v) {
+						continue
+					}
 					rr, cc := r, c
 					dirs := [][]int{{v, h}, {h, -v}, {-v, -h}, {-h, v}}
 					seen := map[point]struct{}{}
@@ -101,6 +75,18 @@ func part2(grid [][]byte) int {
 		}
 	}
 	return ret
+}
+
+func part1(grid [][]byte) int {
+	return partInternal(grid, func(h, v int) bool {
+		return v == 0
+	})
+}
+
+func part2(grid [][]byte) int {
+	return partInternal(grid, func(h, v int) bool {
+		return true
+	})
 }
 
 func main() {
