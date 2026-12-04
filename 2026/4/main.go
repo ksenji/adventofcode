@@ -14,24 +14,23 @@ func computeMinCost(barcode string) int {
 outer:
 	for {
 		ret++
-		grid := make([][]byte, 0, ret)
-		for i := 0; i < len(barcode); i += ret {
-			arr := []byte(barcode[i:min(i+ret, len(barcode))])
-			for len(arr) < ret {
-				arr = append(arr, '?')
-			}
-			grid = append(grid, arr)
-		}
-		for c := range grid[0] {
-			set := map[byte]struct{}{}
-			for r := range grid {
-				if grid[r][c] == '?' {
+		for i := range ret {
+			j := i
+			prev := barcode[j]
+			j += ret
+			for j < len(barcode) {
+				cur := barcode[j]
+				j += ret
+				if prev == '?' {
+					prev = cur
 					continue
 				}
-				set[grid[r][c]] = struct{}{}
-			}
-			if len(set) > 1 {
-				continue outer
+				if cur == '?' {
+					continue
+				}
+				if prev != cur {
+					continue outer
+				}
 			}
 		}
 		break
