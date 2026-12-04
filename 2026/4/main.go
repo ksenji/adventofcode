@@ -47,7 +47,11 @@ func part1(input string) int {
 }
 
 func part2(input string) int {
-	return part1(strings.ReplaceAll(input, "\n", ""))
+	var barcode string
+	for _, line := range strings.Split(input, "\n") {
+		barcode += line
+	}
+	return part1(barcode)
 }
 
 func main() {
