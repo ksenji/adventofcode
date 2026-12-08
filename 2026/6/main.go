@@ -61,6 +61,18 @@ func part2() []int {
 			g[int(v)] = append(g[int(v)], int(u))
 		}
 	}
+	var edges []int
+	for u := range g {
+		if len(g[u]) == 2 {
+			edges = append(edges, u)
+		}
+	}
+	{
+		for _, edge := range edges {
+			distances := bfs(edge, g)
+			fmt.Println(edge, "->", distances[1], distances[2], distances[3], distances[2026])
+		}
+	}
 	distances := bfs(2026, g)
 	// 1 -> 47, 30
 	// 2 -> 29, 59
@@ -93,7 +105,7 @@ func part2() []int {
 					continue outer
 				}
 			}
-			fmt.Println([]int{x, y})
+			fmt.Println("Potential: ", []int{x, y})
 		}
 	}
 	return nil
